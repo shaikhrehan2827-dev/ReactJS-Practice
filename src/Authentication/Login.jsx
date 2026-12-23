@@ -1,29 +1,47 @@
-import React from 'react'
+import React, { useState } from 'react'
+import  {Link} from "react-router-dom"
 
 const Login = () => {
-  return (
-    <div>
 
-      <h2 className='mt-1'>Login here</h2>
+  const [email,setEmail] = useState('')
+  const [password,setPassword] = useState('')
+
+  
+const handleSubmit= (e)=>{
+e.preventDefault()
+  console.log("Email: ", email);
+    console.log("Password: ", password);
+    alert("Login Sucessfull")
+}
+
+  return (
+   <>
+
       <br />
-     <div className="container mt-4 ">
-      <div className="row justify-content-center">
-        <div className="col-12 col-md-6 mt-3">
-          <form>
-  <div class="mb-3">
-    <label for="exampleInputEmail1" class="form-label">Email address</label>
-    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" />
-    <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+     <div className="container">
+            <h2 className='mt-1  text-start'>Login here</h2>
+
+      <div className="row">
+        <div className="col-md-6 mt-3">
+
+          <form onSubmit={handleSubmit} >
+  <div className="mb-3">
+    <label for="exampleInputEmail1" className="form-label  d-block text-start ">Email address</label>
+    <input type="email" className="form-control" id="exampleInputEmail1" onChange={(e)=>setEmail(e.target.value)} required />
+    <div id="emailHelp" className="form-text">We'll never share your email with anyone else.</div>
   </div>
-  <div class="mb-3">
-    <label for="exampleInputPassword1" class="form-label">Password</label>
-    <input type="password" class="form-control" id="exampleInputPassword1" />
+  <div className="mb-3">
+    <label for="exampleInputPassword1" className="form-label  d-block text-start">Password</label>
+    <input type="password" className="form-control" id="exampleInputPassword1" onChange={(e)=>setPassword(e.target.value)} required />
   </div>
-  <div class="mb-3 form-check">
-    <input type="checkbox" class="form-check-input" id="exampleCheck1" />
-    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+  <div className="mb-3">
+    <input type="checkbox" id="exampleCheck1" /> check me out
+  
   </div>
-  <button type="submit" class="btn btn-primary">Submit</button>
+  <button type="submit" className="btn btn-primary">Submit</button>
+  <p className='mt-3' > 
+    <Link to="/register" > Register here</Link>
+  </p>
 </form> <br />
            </div>
            <div className="col-12 col-md-6 border-dark  border-start">
@@ -33,8 +51,10 @@ const Login = () => {
            </div>
       </div>
      </div>
-    </div>
+   </>
   )
 }
 
 export default Login
+
+

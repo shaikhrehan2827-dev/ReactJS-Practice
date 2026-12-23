@@ -8,6 +8,11 @@ import Web from './Authentication/Web'
 import Formhooks from './Hooks/Formhooks'
 import Effect from './Hooks/Effect'
 import FetchApi from "./Hooks/FetchApi"
+import User from './Hooks/User'
+import Reference from './Hooks/Reference'
+import Memo from './Hooks/Memorize'
+import Memorize from './Hooks/Memorize'
+
 
 const App = () => {
   return (
@@ -26,6 +31,9 @@ const App = () => {
 <Route path='/hooks' element={<Formhooks/>} />
 <Route path='/effect' element={<Effect/>} />
 <Route path='/fetchapi' element={<FetchApi/>}  />
+<Route path='/user/:id' element={<User/>}/>
+<Route path='/reference' element={<Reference/>} />
+<Route path='/memorize' element={<Memorize/>} />
 </Routes>
 
 </BrowserRouter>
